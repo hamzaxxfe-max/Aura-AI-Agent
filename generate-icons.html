@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate PWA Icons</title>
+</head>
+<body>
+    <h1>Generating PWA Icons...</h1>
+    <canvas id="canvas192" width="192" height="192" style="display:none;"></canvas>
+    <canvas id="canvas512" width="512" height="512" style="display:none;"></canvas>
+    <script>
+        // Function to draw icon on canvas
+        function drawIcon(canvas, size) {
+            const ctx = canvas.getContext('2d');
+            
+            // Background
+            ctx.fillStyle = '#101214';
+            ctx.beginPath();
+            ctx.roundRect(0, 0, size, size, size * 0.25);
+            ctx.fill();
+            
+            // Gradient circles
+            const gradient = ctx.createRadialGradient(size/2, size/2, 0, size/2, size/2, size * 0.3);
+            gradient.addColorStop(0, '#7C3AED');
+            gradient.addColorStop(1, '#6D28D9');
+            
+            ctx.fillStyle = gradient;
+            ctx.globalAlpha = 0.9;
+            ctx.beginPath();
+            ctx.arc(size/2, size/2, size * 0.3125, 0, Math.PI * 2);
+            ctx.fill();
+            
+            ctx.globalAlpha = 0.7;
+            ctx.beginPath();
+            ctx.arc(size/2, size/2, size * 0.234, 0, Math.PI * 2);
+            ctx.fill();
+            
+            ctx.globalAlpha = 0.5;
+            ctx.beginPath();
+            ctx.arc(size/2, size/2, size * 0.156, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Text
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = 'white';
+            ctx.font = `bold ${size * 0.35}px Arial, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('A', size/2, size * 0.6);
+        }
+        
+        // Generate and download icons
+        function generateIcon(canvas, filename) {
+            drawIcon(canvas, parseInt(canvas.width));
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+        
+        // Generate both icons
+        setTimeout(() => {
+            generateIcon(document.getElementById('canvas192'), 'icon-192.png');
+            setTimeout(() => {
+                generateIcon(document.getElementById('canvas512'), 'icon-512.png');
+                document.body.innerHTML = '<h1>Icons generated! Check your downloads folder.</h1><p>Move icon-192.png and icon-512.png to the public folder.</p>';
+            }, 500);
+        }, 500);
+    </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-deep-charcoal text-white antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-glass-gradient backdrop-blur-xl border border-white/10 rounded-2xl shadow-glass;
+  }
+  
+  .glass-button {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-xl 
+           hover:bg-white/10 transition-all duration-300 active:scale-95;
+  }
+  
+  .pulse-glow {
+    @apply shadow-glow animate-pulse-slow;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Custom scrollbar for code blocks */
+pre::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+pre::-webkit-scrollbar-track {
+  @apply bg-deep-charcoal/50;
+}
+
+pre::-webkit-scrollbar-thumb {
+  @apply bg-royal-violet/30 rounded-lg;
+}
+
+pre::-webkit-scrollbar-thumb:hover {
+  @apply bg-royal-violet/50;
+}

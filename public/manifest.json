@@ -1,0 +1,49 @@
+{
+  "short_name": "Aura",
+  "name": "Aura AI Agent",
+  "description": "High-end AI Agent with Elite Coder, Auto-Humanizer, Voice-to-Voice, and Mega-File Analyst",
+  "icons": [
+    {
+      "src": "icon-192.svg",
+      "type": "image/svg+xml",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.svg",
+      "type": "image/svg+xml",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#101214",
+  "background_color": "#101214",
+  "orientation": "portrait",
+  "categories": ["productivity", "utilities"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Voice Command",
+      "short_name": "Voice",
+      "description": "Start voice command",
+      "url": "/?mode=voice",
+      "icons": [{"src": "icon-192.svg", "sizes": "192x192"}]
+    },
+    {
+      "name": "Code",
+      "short_name": "Coder",
+      "description": "Elite Coder",
+      "url": "/?mode=code",
+      "icons": [{"src": "icon-192.svg", "sizes": "192x192"}]
+    },
+    {
+      "name": "Files",
+      "short_name": "Files",
+      "description": "File Analyst",
+      "url": "/?mode=files",
+      "icons": [{"src": "icon-192.svg", "sizes": "192x192"}]
+    }
+  ]
+}
