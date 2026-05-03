@@ -20,20 +20,20 @@
   .glass {
     @apply bg-glass-gradient backdrop-blur-xl border border-white/10 rounded-2xl shadow-glass;
   }
-  
+
   .glass-button {
-    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-xl 
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-xl
            hover:bg-white/10 transition-all duration-300 active:scale-95;
   }
-  
+
   .pulse-glow {
     @apply shadow-glow animate-pulse-slow;
   }
-  
+
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
   }
-  
+
   .scrollbar-hide {
     -ms-overflow-style: none;
     scrollbar-width: none;
