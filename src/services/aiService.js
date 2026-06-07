@@ -1,6 +1,5 @@
-// API Keys - Hard-coded for immediate family use
-const GEMINI_API_KEY = 'AIzaSyAKWrTFOlgOhDXFWr4yEGeMGLILintD8_Q';
-const GROQ_API_KEY = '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';
+const GEMINI_API_KEY = process.env.REACT_APP_GEMINI_API_KEY || '';
+const GROQ_API_KEY = process.env.REACT_APP_GROQ_API_KEY || '';
 
 // Auto-Humanizer System Prompt - Makes AI outputs natural and human-like
 const AUTO_HUMANIZER_PROMPT = `You are a helpful AI assistant. IMPORTANT: Write in a completely natural, human-like style. Vary your sentence length naturally. Avoid AI clichés like "In conclusion", "Furthermore", "It's worth noting", "delve into", "comprehensive", etc. Use contractions naturally. Write as if you're having a genuine conversation. Be concise but thorough. Don't over-explain. Use simple, direct language. Sound like a real person, not an AI.`;
